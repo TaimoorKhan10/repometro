@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com; img-src blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>RepoMetro — Your repo as a subway map</title><meta name="description" content="Turn GitHub folders into transit lines. Explore the files, share your route and export a printable map.">
+<link rel="stylesheet" href="style.css"><script defer src="sample.js"></script><script defer src="map.js"></script><script defer src="app.js"></script></head>
+<body><header><nav><strong><span class="logo">M</span>RepoMetro</strong><div><button id="guide">How it works</button><a href="https://github.com/TaimoorKhan10/repometro">GitHub ↗</a></div></nav></header>
+<main>
+<section class="top"><h1>Map your repository.</h1>
+<form><input id="repo" aria-label="Public GitHub repository" placeholder="github.com/owner/repo" required autocomplete="off" maxlength="180"><button class="primary">Make map →</button></form>
+<button id="folder">Open folder</button><input id="local" type="file" webkitdirectory multiple hidden></section>
+<div role="status" id="status"></div>
+<section class="shell">
+<div class="sheet">
+<div class="bar"><div><select id="style" aria-label="Map theme"><option>Paper</option><option>Night</option><option>Blueprint</option></select><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button></div><div><button id="share">Copy link</button><button id="svg">SVG ↓</button><button id="png">PNG ↓</button></div></div>
+<div id="frame"><div id="art"></div></div>
+<div class="caption"><span id="source"></span><button id="reset">Flask demo ↺</button></div></div>
+<aside><div class="head"><h2 id="heading">Line directory</h2><button id="back" hidden>All lines</button></div>
+<input id="search" type="search" placeholder="Find a file…" aria-label="Find a file"><div id="list"></div></aside>
+</section>
+<footer><span>Made by <a href="https://github.com/TaimoorKhan10">Taimoor Khan</a></span><a href="https://github.com/TaimoorKhan10/repometro#add-a-map-to-your-readme">Add a map to your README ↗</a></footer>
+</main>
+<dialog><button id="close" aria-label="Close">×</button><h2>Read the map</h2><p>Each colored line represents a directory or group of directories. A hollow stop is one file. A dot inside a stop means it holds several files, sorted by path. The central track connects the lines visually. It doesn’t represent imports.</p><p>Select a stop to see its files, or search the entire repository. Use the line directory to isolate a route. Save a vector SVG or a high-resolution PNG.</p><p>Public lookups send only the repository address to GitHub. The link loads the current default branch. GitHub limits anonymous requests and may truncate large trees. For private or large projects choose Open folder. Only file paths are used locally. Exported maps contain names, so review them before sharing.</p><p>The sample uses the Flask 3.1.2 source distribution. Package metadata is excluded.</p></dialog>
+</body></html>

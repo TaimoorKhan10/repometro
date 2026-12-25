@@ -1,0 +1,17 @@
+name: RepoMetro
+description: Draw a repository transit map from the checked-out Git index
+inputs:
+  theme:
+    description: Paper, Night or Blueprint
+    default: Paper
+  output:
+    description: Destination SVG in the working directory
+    default: metro.svg
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        MAP_THEME: ${{ inputs.theme }}
+        MAP_OUTPUT: ${{ inputs.output }}
+      run: node "$GITHUB_ACTION_PATH/cli.cjs" "$GITHUB_REPOSITORY" "$MAP_OUTPUT" "$MAP_THEME"
